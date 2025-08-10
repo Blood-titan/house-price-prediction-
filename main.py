@@ -1,3 +1,5 @@
+"""MAIN FILE"""
+
 import os
 import pandas as pd
 import numpy as np
@@ -15,16 +17,16 @@ parking = st.number_input("Parking Spaces", min_value=0, max_value=10)
 bathrooms = st.number_input("Bathrooms", min_value=0, max_value=10)
 guestrooms = st.number_input("Guestrooms", min_value=0, max_value=10)
 basement = st.number_input("Basement", min_value=0, max_value=10)
-funiture_button = st.selectbox(
-    "Funiture", ["farnicher", "No farnicher", "semi farnicher"]
+furniture_button = st.selectbox(
+    "furniture", ["furniture", "No furniture", "semi furniture"]
 )
-funiture = None
-if funiture_button == "farnicher":
-    funiture = 2
-elif funiture_button == "No farnicher":
-    funiture = 0
+FURNITURE = None
+if furniture_button == "furniture":
+    FURNITURE = 2
+elif furniture_button == "No furniture":
+    FURNITURE = 0
 else:
-    funiture = 1
+    FURNITURE = 1
 
 
 csv = os.path.join(os.getcwd(), "data", "Housing.csv")
@@ -45,7 +47,7 @@ model.fit(X_train, y_train)
 
 if st.button("Predict Price"):
     input_data = np.array(
-        [[area, bedrooms, bathrooms, guestrooms, basement, parking, funiture]]
+        [[area, bedrooms, bathrooms, guestrooms, basement, parking, FURNITURE]]
     )
     price_pred = model.predict(input_data)[0]
     st.success(f"Estimated Price: ₹{price_pred:,.2f}")
