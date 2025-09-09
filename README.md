@@ -2,7 +2,7 @@ Here’s a `README.md` you can include with your Streamlit house price predictio
 
 ```markdown
 # 🏠 House Pricing Prediction App
-https://house-price-predictio.streamlit.app/
+https://vedu-velaa-ena.streamlit.app/
 
 This is a **Streamlit-based web application** that predicts house prices based on user inputs such as the number of bedrooms, area, parking spaces, and more. The app uses **Linear Regression** from `scikit-learn` to train a model on the provided housing dataset.
 
